@@ -28,6 +28,8 @@ seal.addEventListener('click', async () => {
   invitation.inert = false;
   document.documentElement.classList.remove('has-envelope');
   invitation.focus({preventScroll:true});
+  const section = document.getElementById(location.hash.slice(1));
+  if (section && section !== invitation) section.scrollIntoView({behavior:'instant'});
 });
 
 const looks = document.querySelector('.looks');

@@ -356,7 +356,8 @@ dialog :focus-visible{outline-color:#584433}
   position:fixed;z-index:10;inset:0;display:none;place-items:center;
   isolation:isolate;
 }
-.has-envelope .envelope{display:grid}
+.has-envelope .invitation{position:fixed;inset:0 0 auto}
+.has-envelope .envelope{display:grid;touch-action:none}
 .envelope::before{
   content:"";position:absolute;inset:0;z-index:-1;
   background:radial-gradient(ellipse at 50% 35%,#5f4c3b,#221b16 76%);
