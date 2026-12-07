@@ -336,7 +336,7 @@ dialog :focus-visible{outline-color:#584433}
 .attendance input::placeholder{color:#654e40}
 .attendance:focus-within .choices [data-rise]{opacity:1;transform:none}
 .attendance button:disabled{opacity:.6;cursor:wait}
-#reply-status{inset:auto 4% calc(32*var(--u));font-size:calc(12*var(--u))}
+#reply-status{inset:calc(316*var(--u)) 4% auto;font-size:calc(12*var(--u))}
 #track-form label[for="track"]{display:block;margin-top:.85em}
 .suggest{position:relative}
 .suggest::after{
@@ -436,3 +436,4 @@ dialog :focus-visible{outline-color:#584433}
   55%{opacity:1}
   100%{opacity:1;transform:scale(1);filter:none}
 }
+.new-guest{min-height:44px;background:transparent;border:0;text-decoration:underline;font-size:calc(13*var(--u));color:var(--ink)}

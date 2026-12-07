@@ -80,6 +80,23 @@ const guest = attendance.elements.guest;
 const replyStatus = document.querySelector('#reply-status');
 const replies = [...attendance.querySelectorAll('[data-reply]')];
 let savedReply;
+const newGuest = document.querySelector('#new-guest');
+newGuest.addEventListener('click', () => {
+  savedReply = null;
+  saveReplyLocally();
+  guest.value = '';
+  showReply(null);
+  replyStatus.textContent = '';
+  guest.focus();
+});
+
+function guestRecord(name) {
+  if (savedReply?.guest !== name) {
+    savedReply = {id: crypto.randomUUID(), guest: name, reply: null};
+    saveReplyLocally();
+  }
+  return savedReply;
+}
 
 function showReply(value) {
   for (const button of replies) {
@@ -118,15 +135,14 @@ attendance.addEventListener('submit', async (event) => {
     return;
   }
 
-  const id = savedReply?.guest === name ? savedReply.id : crypto.randomUUID();
-  savedReply = {id, guest: name, reply: savedReply?.id === id ? savedReply.reply : null};
-  saveReplyLocally();
+  const record = guestRecord(name);
   replies.forEach(button => { button.disabled = true; });
   guest.readOnly = true;
+  newGuest.disabled = true;
   replyStatus.textContent = 'Отправляем ответ…';
   try {
-    await sendToSheet(endpoint, {id, guest: name, reply});
-    savedReply.reply = reply;
+    await sendToSheet(endpoint, {id: record.id, guest: name, reply});
+    record.reply = reply;
     saveReplyLocally();
     showReply(reply);
     replyStatus.textContent = 'Спасибо! Ваш ответ получен.';
@@ -134,6 +150,7 @@ attendance.addEventListener('submit', async (event) => {
     replyStatus.textContent = 'Ответ не подтверждён. Попробуйте ещё раз.';
   } finally {
     guest.readOnly = false;
+    newGuest.disabled = false;
     replies.forEach(button => { button.disabled = false; });
   }
 });
@@ -191,17 +208,23 @@ let pendingTrack;
 
 document.querySelector('.suggest').addEventListener('click', () => {
   trackStatus.textContent = '';
-  if (!trackGuest.value) trackGuest.value = guest.value.trim();
+  trackGuest.value = guest.value.trim();
   dialog.showModal();
 });
 document.querySelector('#close-track').addEventListener('click', () => dialog.close());
 track.addEventListener('input', () => track.setCustomValidity(''));
+trackGuest.addEventListener('input', () => trackGuest.setCustomValidity(''));
 
 trackForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (trackButton.disabled) return;
   const title = track.value.trim();
-  const name = trackGuest.value.trim();
+  const name = trackGuest.value.trim().replace(/\s+/g, ' ');
+  if (!name) {
+    trackGuest.setCustomValidity('Введите ваше ФИО.');
+    trackGuest.reportValidity();
+    return;
+  }
   if (!title) {
     track.setCustomValidity('Введите название трека.');
     track.reportValidity();
@@ -212,9 +235,14 @@ trackForm.addEventListener('submit', async (event) => {
     trackStatus.textContent = 'Приём предложений пока недоступен.';
     return;
   }
-  if (pendingTrack?.track !== title || pendingTrack?.guest !== name) {
-    pendingTrack = {id: crypto.randomUUID(), kind:'track', track:title, guest:name};
+  const record = guestRecord(name);
+  if (pendingTrack?.track !== title || pendingTrack?.guestId !== record.id) {
+    // The guest UUID prefix links the track to the RSVP. The random tail identifies this submission.
+    const id = record.id.slice(0, 24) + crypto.randomUUID().slice(24);
+    pendingTrack = {id, guestId: record.id, kind: 'track', track: title, guest: name};
   }
+  guest.value = name;
+  showReply(record.reply);
   trackButton.disabled = true;
   track.readOnly = true;
   trackGuest.readOnly = true;

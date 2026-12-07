@@ -7,9 +7,9 @@
   <title>Пайравджон и Шахнозахон · 12 декабря 2026</title>
   <meta name="description" content="Свадебное приглашение Пайравджона и Шахнозахон на 12 декабря 2026 года">
   <script>history.scrollRestoration = "manual"; document.documentElement.classList.add("has-envelope");</script>
-  <link rel="stylesheet" href="style.css?v=20261207i">
+  <link rel="stylesheet" href="style.css?v=20261207j">
   <script src="rsvp-config.js?v=2" defer></script>
-  <script src="app.js?v=20261207i" defer></script>
+  <script src="app.js?v=20261207j" defer></script>
 </head>
 <body>
 <div class="envelope" id="envelope">
@@ -136,7 +136,7 @@
 
   <div class="closing">
     <section class="scene rsvp" id="rsvp">
-      <div class="scene-space" style="--height:374" aria-hidden="true"></div>
+      <div class="scene-space" style="--height:402" aria-hidden="true"></div>
       <h2 class="at" style="--x:32;--y:28;--w:328" data-rise="mask">Подтвердите<br>присутствие</h2>
       <p class="at" style="--x:31;--y:138;--w:330" data-rise>Пожалуйста, сообщите нам<br>сможете ли вы прийти</p>
       <form class="at attendance" id="attendance" style="--x:41;--y:197;--w:323">
@@ -147,6 +147,7 @@
           <button class="pill reply" data-reply="no" data-rise="right" type="submit" aria-pressed="false">Не смогу</button>
         </div>
       </form>
+      <button class="at new-guest" id="new-guest" type="button" style="--x:41;--y:348;--w:323">Ответить за другого гостя</button>
       <p class="feedback" id="reply-status" role="status"></p>
     </section>
 
@@ -186,8 +187,8 @@
 <dialog aria-labelledby="track-title">
   <form id="track-form">
     <h2 id="track-title">Предложить трек</h2>
-    <label for="track-guest">Ваше ФИО (по желанию)</label>
-    <input id="track-guest" name="guest" autocomplete="name" maxlength="120">
+    <label for="track-guest">Ваше ФИО</label>
+    <input id="track-guest" name="guest" autocomplete="name" maxlength="120" required>
     <label for="track">Исполнитель и название</label>
     <input id="track" name="track" required maxlength="200" autofocus>
     <div class="actions">
