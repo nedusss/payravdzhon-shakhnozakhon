@@ -221,6 +221,7 @@ dialog :focus-visible{outline-color:#584433}
   background:linear-gradient(180deg,transparent 0%,#1e18154a 39%,#261f1b33 76%,#2b241f 100%);
 }
 .cover>.at{z-index:1}
+.cover :is(.names,.cover-caption){text-shadow:0 2px 8px #261b14e6,0 1px 2px #261b14cc}
 
 /* Scenic photographs are independent from the text and share their edge colors. */
 .photo-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
